@@ -1,5 +1,6 @@
 import cv2
 import sys
+import math
 
 IMAGE_PATH = "shirt.jpg"
 WINDOW_NAME = "Clothing Scanner"
@@ -10,7 +11,10 @@ points = []
 def on_mouse(event, x, y, flags, param):
     if event == cv2.EVENT_LBUTTONDOWN:
         points.append((x, y))
-        print(points)
+        if len(points) >= 2:
+            dist_px = math.dist(points[0], points[1])
+            print(f"Distance: {dist_px:.1f}")
+            points.clear()
 
 def main():
     image = cv2.imread(IMAGE_PATH)
